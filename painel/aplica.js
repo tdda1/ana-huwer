@@ -12,7 +12,7 @@ const PADRAO={
 function aplica(w,D){
  const d=w.document,q=s=>d.querySelector(s),no=(t,p,...f)=>{const e=d.createElement(t);Object.assign(e,p);e.append(...f);return e},tx=(e,v)=>{if(e.textContent!==v)e.textContent=v},im=(e,v)=>{if(e.getAttribute('src')!==v)e.src=v};
  const solta=(e,v)=>{if(e.getAttribute('aria-label')!==v){e.textContent=v;w.CASA.solta(e)}};
- const cs=d.querySelectorAll('.abre p span');tx(cs[0],D.capa.l1);tx(cs[1],D.capa.l2);im(q('.abre img'),D.capa.foto||'img/ana.webp');
+ const cs=d.querySelectorAll('.abre p span');tx(cs[0],D.capa.l1);tx(cs[1],D.capa.l2);{const e=q('.abre img');D.capa.foto?im(e,D.capa.foto):/^img.ana/.test(e.getAttribute('src'))||(e.src='img/ana.webp',w.rosto&&w.rosto())}
  const ms=d.querySelectorAll('.manual');['f','m'].forEach((k,i)=>{tx(ms[i].firstElementChild,D.manuais[k].rotulo);ms[i].setAttribute('aria-label',D.manuais[k].rotulo);ms[i].href=D.manuais[k].link});
  const f=q('.fala'),vis=D.posts.filter(x=>x.on),sp=JSON.stringify(vis.map(x=>[x.id,x.foto]));
  if(f.dataset.s!==sp){f.dataset.s=sp;d.querySelectorAll('.post').forEach(e=>e.remove());f.replaceChildren();vis.forEach(x=>{const g=no('figure',{className:'i post'},no('img',{src:x.foto,alt:'Post da Ana: '+x.nome}));g.dataset.id=x.id;q('[data-i=retrato]').before(g);const s=no('span',{className:'f solta',textContent:x.fala});f.append(s);w.CASA.solta(s)})}
