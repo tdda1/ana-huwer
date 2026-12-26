@@ -2,10 +2,12 @@
 <title>Painel · Ana Huwer</title>
 <link rel="preload" href="../f/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="painel.css">
 </head><body class="fora">
-<iframe id="tela" title="A página da Ana" tabindex="-1"></iframe>
-<section id="gaveta" inert><button id="puxador" type="button" aria-label="Fechar"><i></i></button><div id="dentro"></div></section>
-<footer id="base"><div id="aviso"><p id="nota" role="status"></p><button class="fio" id="descarta" type="button" hidden>Descartar</button><button class="papel" id="publicar" type="button" hidden>Publicar</button></div>
-<nav id="varal" aria-label="Capítulos da página"><svg id="corda" aria-hidden="true"><path/><path/></svg><div id="pecas"></div><i id="aqui" aria-hidden="true"></i></nav></footer>
-<section id="entrar"><p>A sua história continua por aqui.</p><button class="papel" id="abrir" type="button">Entrar</button><small>Demonstração: o que você mudar aparece só aqui. Na versão final, a entrada é com e-mail e senha.</small></section>
+<section id="entrar"><img src="../img/ana.webp" width="1440" height="1437" alt=""><div><h1>Sua página, Ana.</h1><p>Troque textos, fotos e links quando quiser.</p><button class="papel" id="abrir" type="button">Entrar</button><small>Demonstração: o que você mudar aparece só aqui. Na versão final, a entrada é com e-mail e senha.</small></div></section>
+<div id="painel" hidden>
+<nav id="lista" aria-label="O que você pode mudar"><header><h1>O que você quer mudar?</h1><p class="nota" role="status"></p><a class="fio" href="#ver">Ver a página</a></header><ul id="itens"></ul><a class="fio" id="criar" href="#novo">Criar um capítulo novo</a><button class="fio" id="volta-tudo" type="button" hidden>Desfazer todas as mudanças</button></nav>
+<main id="ficha"></main>
+</div>
+<section id="ver" hidden aria-label="Sua página"><header><button class="papel" id="fecha-ver" type="button">Voltar ao painel</button></header></section>
+<dialog id="pergunta"><h2></h2><p></p><div></div></dialog>
 <script src="painel.js"></script>
 </body></html>
